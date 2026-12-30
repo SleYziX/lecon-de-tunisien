@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leçon de tunisien</title>
+<meta name="claude:search" content="Application pour apprendre l'arabe tunisien (derja) en français, une leçon chaque soir de 5, 10, 20 minutes ou plus. Huit chapitres dessinés comme des portes de médina : quotidien, famille, marché, travail, administration, café, transports, santé. Cartes, exercices, révision espacée, audio et jeu de rôle avec Claude, dans l'esprit d'un Duolingo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1c30);--ink:light-dark(#0c2440,#eef5fc);--soft:light-dark(#4b6079,#a9bdd2);--blue:#0f5aa6;--link:light-dark(#0f5aa6,#8cc4fa);--panel:light-dark(#eaf3fc,#12304f);--line:light-dark(#bcd3ea,#2b4d70);--pink:light-dark(#c8185f,#ff7aae);--ok:light-dark(#11673a,#7fdca5);--hero:light-dark(#0f5aa6,#0b3767)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:32px}h3{font-size:23px}p{margin:0}
+.w{max-width:1160px;margin:auto;padding-inline:max(20px,4vw)}
+header{background:var(--hero);color:#fff}
+nav{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:22px}nav a[aria-current]{background:#fff;color:#0c3b70}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 18px;background:var(--panel);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f5b921;outline-offset:2px}
+textarea,input{font:inherit;color:inherit;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px;width:100%}
+.go{background:var(--blue);color:#fff;font-weight:600}
+.hero{background:var(--hero);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .tx{padding-block:28px 44px;align-self:center;display:grid;gap:18px}
+.hero svg{display:block;width:100%;max-height:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero .chips button{background:#ffffff24;color:#fff}.hero .chips button[aria-pressed=true]{background:#fff;color:#0c3b70;font-weight:600}
+.hero .chips label{display:flex;align-items:center;gap:8px}.hero .chips input{width:76px;background:#ffffff24;border-color:#ffffff70;color:#fff;min-height:44px}
+.hero .go{background:#ffd23f;color:#0c2440;font-size:19px;padding:14px 28px;justify-self:start}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.week div{background:var(--panel);border-radius:10px;padding:10px 4px;text-align:center;font-size:14px}.week b{display:block;font-size:18px}.week .on{background:var(--blue);color:#fff}
+.sum{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+section{padding-block:36px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:22px}
+.doors button{background:none;padding:0;text-align:left;border-radius:12px;display:grid;gap:8px;align-content:start}
+.doors svg{width:100%;display:block;background:var(--panel);border-radius:12px;padding:14px 14px 0}
+.doors span,.mut{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}.two>svg{width:100%;background:var(--panel);border-radius:14px;padding:22px 22px 0}
+.les{margin-top:26px}.les>div:first-child{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.ph{display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.ph b{font-weight:600;display:block}.ar{font-size:19px;direction:rtl;unicode-bidi:isolate;display:inline-block}
+.snd{width:44px;padding:0;display:grid;place-items:center;border-radius:50%}.snd svg{width:22px}
+.na .snd{display:none}.na .ph{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+#ses{max-width:680px;margin:auto;padding:22px 20px 60px;display:grid;gap:20px}
+.top{display:flex;gap:14px;align-items:center}.bar{flex:1;height:14px;background:var(--panel);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#f0b429}
+.card{background:var(--blue);color:#fff;border-radius:20px;padding:30px 24px;display:grid;gap:12px;justify-items:center;text-align:center}
+.card .tn{font:400 clamp(27px,6vw,38px)/1.15 Lalezar,sans-serif}.card .ar{font-size:27px}.card .snd{background:#fff;color:#0f5aa6;width:56px;height:56px}
+.note{background:var(--panel);border-radius:12px;padding:12px 16px}
+.opts{display:grid;gap:10px}.opts button{text-align:left;border:2px solid var(--line);background:var(--bg);padding:13px 16px}
+.opts .good{border-color:var(--ok);color:var(--ok);font-weight:600;opacity:1}.opts .bad{border-color:var(--pink);color:var(--pink);opacity:1}
+.toks{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}.ans{border-bottom:2px solid var(--line);padding-bottom:8px}.toks button{border:2px solid var(--line);background:var(--bg);padding:8px 14px}
+.act{display:flex;flex-wrap:wrap;gap:10px}.act .go{flex:1}
+.fb{font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--pink)}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;background:var(--panel);display:grid;gap:4px;justify-self:start}.msg.me{background:var(--blue);color:#fff;justify-self:end}
+.chat{display:grid;gap:12px;margin-block:20px}.row{display:flex;gap:10px}
+.dlg{display:grid;gap:10px;margin-top:14px}
+.sons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:16px}.sons>div{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.sons strong{font:400 34px/1 Lalezar,sans-serif;color:var(--link)}
+.band{background:var(--panel)}#say{pointer-events:none;position:fixed;inset:auto 16px 16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero .w,.two{grid-template-columns:minmax(0,1fr)}.hero .w{gap:0}.hero .tx{padding-bottom:20px}.hero svg{max-height:300px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.sons{grid-template-columns:minmax(0,1fr)}.two>svg{max-width:220px}.ph{grid-template-columns:44px minmax(0,1fr)}.ph>:last-child{grid-column:2}.na .ph{grid-template-columns:minmax(0,1fr)}.na .ph>:last-child{grid-column:1}.week{gap:4px}}
+</style></head><body class="na">
+<header><div class="w"><nav aria-label="Rubriques"><a href="#ce-soir">Ce soir</a><a href="#chapitres">Chapitres</a><a href="#discuter">Discuter</a><a href="#prononcer">Prononcer</a></nav></div></header>
+<main id="app"></main><div id="say" role="status" hidden></div>
+<script src="contenu.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const dayN=(d=new Date())=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+// ---------- état et sauvegarde ----------
+const KEY='tunisien-v1',GAP=[1,1,3,7,14,30,60];
+let S={cards:{},days:{},custom:[],set:{chap:'quo',min:10,at:0}},ref=null,saving=false,again=false;
+function merge(a,b){ // fusion sans perte entre deux appareils
+  const r={cards:{...a.cards},days:{...a.days},custom:[],set:(b.set?.at||0)>(a.set?.at||0)?{...a.set,...b.set}:{...a.set}};
+  for(const[k,c]of Object.entries(b.cards||{}))if(!r.cards[k]||c[2]>r.cards[k][2])r.cards[k]=c;
+  for(const[k,v]of Object.entries(b.days||{}))r.days[k]=Math.max(v,r.days[k]||0);
+  const m=new Map((a.custom||[]).map(x=>[x.id,x]));for(const x of b.custom||[])if(!m.has(x.id)||x.del)m.set(x.id,x);
+  r.custom=[...m.values()];return r}
+function clean(d){ // ne garde d'un code collé que ce qui a la bonne forme
+  if(!d||typeof d.cards!=='object'||!d.cards)throw 0;const num=x=>Number.isFinite(x)&&x>=0,o={cards:{},days:{},custom:[],set:{}};
+  for(const[k,c]of Object.entries(d.cards))if(/^[a-z0-9]+-\d+$/.test(k)&&Array.isArray(c)&&c.length===3&&c.every(num)&&c[0]>=1&&c[0]<=6)o.cards[k]=c;
+  for(const[k,v]of Object.entries(d.days||{}))if(/^\d+$/.test(k)&&num(v))o.days[k]=v;
+  for(const x of Array.isArray(d.custom)?d.custom:[])if(/^x[a-z0-9]+$/.test(x?.id)&&Array.isArray(x.p)&&x.p.every(Array.isArray))o.custom.push({id:x.id,title:String(x.title).slice(0,60),p:x.p.slice(0,6).map(q=>[0,1,2,3].map(i=>String(q[i]||''))),...(x.del?{del:true}:{})});
+  return o}
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l)S=merge(S,l)}catch{}
+async function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+  if(!ref)return;if(saving){again=true;return}
+  saving=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch{say('Sauvegarde en ligne impossible pour le moment. Ta progression reste sur cet appareil.')}
+  saving=false;if(again){again=false;save()}}
+let sayT;function say(t){const e=$('#say');e.textContent=t;e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>e.hidden=true,5000)}
+// ---------- contenu ----------
+let P={},ch=[];
+function build(){
+  ch=CHAPITRES.map(c=>({...c,ids:c.p.trim().split('\n').map((x,i)=>{const[tn,ar,fr,note]=x.split('|'),id=c.k+'-'+i;P[id]={id,tn,ar,fr,note,k:c.k};return id})}));
+  const cs=S.custom.filter(x=>!x.del);
+  if(cs.length)ch.push({k:'moi',t:'Mes thèmes',c:'#a3235f',l:cs.map(x=>x.title),cid:cs.map(x=>x.id),role:'un Tunisien sympathique avec qui je parle de : '+cs.map(x=>x.title).join(', '),d:[],ids:cs.flatMap(x=>x.p.map((q,i)=>{const id=x.id+'-'+i;P[id]={id,tn:q[0],ar:q[1],fr:q[2],note:q[3],k:'moi'};return id}))});
+}
+build();
+const C=k=>ch.find(c=>c.k===k)||ch[0],known=id=>!!S.cards[id],nk=c=>c.ids.filter(known).length;
+const lesson=(c,i)=>c.ids.slice(i*6,i*6+6);
+function current(){let c=C(S.set.chap);if(nk(c)===c.ids.length)c=ch.find(x=>nk(x)<x.ids.length)||c;let i=c.l.findIndex((_,j)=>lesson(c,j).some(x=>!known(x)));return{c,i:i<0?0:i}}
+const due=()=>Object.keys(S.cards).filter(id=>P[id]&&S.cards[id][1]<=dayN()).sort((a,b)=>S.cards[a][1]-S.cards[b][1]);
+function grade(id,ok){const c=S.cards[id],t=dayN();
+  if(!c){if(ok)S.cards[id]=[1,t+1,Date.now()]}
+  else if(!ok)S.cards[id]=[1,t+1,Date.now()];
+  else if(c[1]<=t){const b=Math.min(6,c[0]+1);S.cards[id]=[b,t+GAP[b],Date.now()]}}
+// ---------- dessins ----------
+function door(c){const n=nk(c),per=c.ids.length,cols=6,rows=Math.min(8,Math.ceil(per/6));let s='';
+  for(let i=0;i<Math.min(per,48);i++){const x=47+(i%cols)*21.2+(i%cols>2?0:0),y=104+Math.floor(i/6)*(rows>4?17:34);s+=`<circle cx="${x}" cy="${y}" r="${rows>4?5:6.5}" fill="${known(c.ids[i])?'#ffd23f':'#0003'}" stroke="${known(c.ids[i])?'#8a6200':'#ffffff55'}"/>`}
+  return`<path d="M18 250V98a82 82 0 0 1 164 0v152z" fill="#f4e7cf"/><path d="M18 98a82 82 0 0 1 164 0h-11a71 71 0 0 0-142 0z" fill="#dcc59c"/><path d="M31 250V98a69 69 0 0 1 138 0v152z" fill="${c.c}"/><path d="M100 29a69 69 0 0 1 69 69v152h-69z" fill="#0002"/><path d="M100 29v221M31 88h138M31 226h138" stroke="#0005" stroke-width="2"/><path d="M100 82V36M100 82 62 48M100 82l38-34" stroke="#ffffff50" stroke-width="3"/>${s}`}
+const doorSvg=c=>`<svg viewBox="0 0 200 250" role="img" aria-label="Porte du chapitre : ${nk(c)} clous dorés sur ${c.ids.length}">${door(c)}</svg>`;
+const blob=(a,f)=>a.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
+const scene=c=>`<svg viewBox="0 0 520 460" role="img" aria-label="Porte cloutée dans une ruelle blanche. ${nk(c)} clous dorés sur ${c.ids.length}">
+<defs><linearGradient id="wl" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e6f5"/></linearGradient></defs>
+<circle cx="92" cy="72" r="34" fill="#ffe9a8"/><path d="M0 460V214q58-70 116 0v246z" fill="#a9cbed"/><path d="M70 460V92q0-12 12-12h70V52h34v28h36V52h34v28h36V52h34v28h36V52h34v28h36V52h34v28h54v380z" fill="url(#wl)"/>
+<path d="M70 92q0-12 12-12h438v14H70z" fill="#c4d8ee"/><path d="M194 432 300 236l204 196z" fill="#9db9d855"/>
+<g transform="translate(150 126) scale(1.2)">${door(c)}</g>
+<path d="M126 426h288v34H126z" fill="#c4d8ee"/><path d="M126 426h288v9H126z" fill="#fff"/>
+<g><path d="M432 168h52v86h-52z" fill="#0f5aa6"/><path d="M445 168v86M458 168v86M471 168v86M432 196h52M432 225h52" stroke="#d9e6f5" stroke-width="4"/><path d="M426 254h64v9h-64z" fill="#0c3b70"/></g>
+<path d="M520 96q-110-8-160 34M400 100q-20 30-4 66" fill="none" stroke="#5d4630" stroke-width="6"/>${blob([[506,110,30],[466,104,28],[424,112,27],[388,124,23],[398,154,17],[362,134,14]],'#a3134f')}${blob([[498,100,22],[458,94,20],[418,102,19],[384,114,15],[394,146,10]],'#e0307c')}${blob([[490,92,8],[450,87,7],[412,95,7],[505,112,6],[380,108,5]],'#ff8fbd')}
+<g fill="#20293a"><path d="M92 460q-6-54 20-66 2-22 16-24l4-12 9 9 10-7 1 16q8 12-4 22 16 22 10 62z"/><path d="M96 452q-34 4-28-28" fill="none" stroke="#20293a" stroke-width="8" stroke-linecap="round"/></g><circle cx="136" cy="380" r="2.5" fill="#ffd23f"/><circle cx="147" cy="380" r="2.5" fill="#ffd23f"/></svg>`;
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg>';
+const snd=t=>`<button class="snd" data-a="snd" data-v="${esc(t)}" aria-label="Écouter">${spk}</button>`,ar=t=>`<span class="ar" lang="ar">${esc(t)}</span>`;
+// ---------- pages ----------
+let view='ce-soir',openC=null,ses=null,chat={k:'quo',m:[],busy:false},draft='',mk={busy:false},hide=false;
+function streak(){let d=dayN(),n=0;if(!S.days[d])d--;while(S.days[d]){n++;d--}return n}
+function tonight(){const{c,i}=current(),m=S.set.min,t=dayN(),dw=(new Date().getDay()+6)%7,st=streak(),r=due().length,done=Math.round((S.days[t]||0)/60);
+  return`<div class="hero"><div class="w"><div class="tx"><h1>${esc(c.l[i])}</h1><p>${esc(c.t)}, leçon ${i+1} sur ${c.l.length}.${r?` ${r} phrase${r>1?'s':''} à réviser ce soir.`:''}</p>
+<div class="chips" role="group" aria-label="Durée de la leçon">${[5,10,20,30].map(x=>`<button data-a="min" data-v="${x}" aria-pressed="${x===m}">${x} min</button>`).join('')}<label>Autre <input id="mins" type="number" inputmode="numeric" min="3" max="120" value="${m}" aria-label="Durée en minutes"></label></div>
+<button class="go" data-a="start">Commencer la leçon</button><p>Chaque phrase apprise dore un clou de la porte.</p></div>${scene(c)}</div></div>
+<section class="w"><div class="sum"><h2>${st?st+(st>1?' soirs de suite':' soir de suite'):'Ta première semaine commence ici'}</h2><p class="mut">${Object.keys(S.cards).filter(x=>P[x]).length} phrases apprises${done?`, ${done} min aujourd'hui`:''}</p></div>
+<div class="week">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((n,j)=>{const s=S.days[t-dw+j]||0;return`<div class="${s?'on':''}">${n}<b>${s?Math.max(1,Math.round(s/60))+' min':j===dw?'ce soir':'–'}</b></div>`}).join('')}</div></section>
+<section class="w"><h2>Choisis une porte</h2>${doors()}</section>${maker()}${transfer()}`}
+const transfer=()=>`<section class="w"><details id="tr"><summary>Transférer ma progression entre la version en ligne et la version hors connexion</summary><p style="margin-block:12px">Copie ton code ici, puis colle-le au même endroit dans l'autre version. Les deux progressions s'additionnent, rien n'est effacé.</p><div class="act"><button data-a="copy">Copier mon code</button></div><p style="margin-block:14px 6px"><label for="code">Code de l'autre version</label></p><textarea id="code" rows="3"></textarea><div class="act" style="margin-top:8px"><button class="go" style="flex:none" data-a="paste">Ajouter cette progression</button></div></details></section>`;
+const doors=()=>`<div class="doors">${ch.map(c=>`<button data-a="open" data-v="${c.k}">${doorSvg(c)}<h3>${esc(c.t)}</h3><span>${nk(c)} sur ${c.ids.length} phrases</span></button>`).join('')}</div>`;
+const maker=()=>sample?`<div class="band"><section class="w"><h2>Un autre sujet ?</h2><p style="margin-block:8px 16px">Écris une situation : Claude prépare une leçon de six phrases, à ranger dans « Mes thèmes ». Il peut se tromper : fais relire un mot douteux par un Tunisien.</p><form id="mk" class="row"><input id="theme" maxlength="120" placeholder="Par exemple : parler avec le plombier" aria-label="Sujet de la leçon" value="${esc(mk.v||'')}"><button class="go" ${mk.busy?'disabled':''}>${mk.busy?'Préparation…':'Créer'}</button></form></section></div>`:'';
+function chapter(c){return`<section class="w"><button data-a="open" data-v="">Tous les chapitres</button><div class="two" style="margin-top:22px">${doorSvg(c)}<div><h1>${esc(c.t)}</h1><p class="mut" style="margin-top:8px">${nk(c)} phrases apprises sur ${c.ids.length}</p>
+${c.l.map((t,i)=>`<div class="les"><div><h3>${esc(t)}</h3><span class="act">${c.cid?`<button data-a="del" data-v="${c.cid[i]}">Supprimer</button>`:''}<button class="go" data-a="les" data-v="${c.k}:${i}">${lesson(c,i).every(known)?'Refaire':'Faire'} cette leçon</button></span></div>${lesson(c,i).map(id=>{const p=P[id];return`<div class="ph">${snd(p.ar)}<div><b>${esc(p.tn)}</b>${ar(p.ar)}</div><div>${esc(p.fr)}</div></div>`}).join('')}</div>`).join('')}
+${c.d.length?`<div class="les"><div><h3>Le dialogue</h3><button data-a="hide">${hide?'Montrer':'Cacher'} le français</button></div><div class="dlg">${c.d.map(([w,tn,a,fr],i)=>`<div class="msg ${i%2?'me':''}"><b>${esc(w)}</b><span>${esc(tn)}</span>${ar(a)}${hide?'':`<span>${esc(fr)}</span>`}</div>`).join('')}</div></div>`:''}</div></div></section>`}
+function talk(){const c=C(chat.k);return`<section class="w"><h1>Discuter en tunisien</h1><p style="margin-block:10px 18px;max-width:65ch">Claude joue un personnage. Réponds en tunisien, comme tu peux, même avec du français dedans : il corrige tes phrases.</p>
+${sample?`<div class="chips">${ch.map(x=>`<button class="${x.k===chat.k?'go':''}" aria-pressed="${x.k===chat.k}" data-a="role" data-v="${x.k}">${esc(x.t)}</button>`).join('')}</div>
+<div class="chat" aria-live="polite">${chat.m.map(m=>m.me?`<div class="msg me">${esc(m.me)}</div>`:`${m.fix?`<div class="note"><b>Correction :</b> ${esc(m.fix)}</div>`:''}<div class="msg"><b>${esc(m.tn)}</b>${ar(m.ar)}<details><summary>Voir en français</summary>${esc(m.fr)}</details><div>${snd(m.ar)}</div></div>`).join('')}${chat.busy?'<p class="mut">Il réfléchit…</p>':''}</div>
+${chat.m.length?`<form id="ch" class="row"><input id="txt" maxlength="400" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" value="${esc(draft)}"><button class="go" ${chat.busy?'disabled':''}>Envoyer</button></form><p style="margin-top:14px"><button data-a="role" data-v="${c.k}">Recommencer</button></p>`:`<button class="go" data-a="talk" ${chat.busy?'disabled':''}>Commencer la conversation</button>`}`:`<div class="note">${ready?'La conversation n’est pas disponible ici. Il faut internet et la version en ligne, sur claude.ai. En attendant, lis les dialogues à la fin de chaque chapitre.':'Connexion en cours…'}</div>`}</section>`}
+const sounds=()=>`<section class="w"><h1>Lire la transcription</h1><p style="margin-top:10px;max-width:65ch">Les Tunisiens écrivent souvent leur langue en lettres latines, dans les SMS par exemple. Les chiffres remplacent les sons qui n'existent pas en français.</p><div class="sons">${SONS.map(([l,a,h,t,b,f])=>`<div><strong>${l}</strong><div>${ar(a)} · ${esc(h)}<br><span class="mut">${esc(t)} ${ar(b)}, ${esc(f)}</span></div>${snd(b)}</div>`).join('')}</div></section>
+<div class="band"><section class="w"><h2>À propos de la voix</h2><p style="margin-top:8px;max-width:65ch">La voix est synthétique et lit l'arabe avec un accent plutôt standard. Pour le vrai accent tunisien, garde l'oreille sur ta famille, tes amis ou des vidéos. Les tournures changent aussi un peu d'une région à l'autre.</p></section></div>`;
+// ---------- leçon ----------
+function start(ids,min){ // ids : phrases choisies, sinon suite du programme
+  min=min||S.set.min;const n=Math.max(2,Math.round(min*.6)),{c}=current();
+  const from=ids?C(P[ids[0]].k):c,ix=ids?from.ids.indexOf(ids[0]):0;
+  const pool=[...from.ids.slice(ix),...from.ids.slice(0,ix),...ch.filter(x=>x!==from).flatMap(x=>x.ids)];
+  let nw=pool.filter(x=>!known(x)).slice(0,n);
+  let old=due();if(ids&&ids.every(known)){old=[...ids,...old.filter(x=>!ids.includes(x))];nw=nw.slice(0,Math.max(0,n-6))}
+  old=old.slice(0,nw.length?n:n*4);
+  if(!nw.length&&old.length<n*3)old=[...old,...mix(Object.keys(S.cards).filter(x=>P[x]&&!old.includes(x))).slice(0,n*3-old.length)];
+  const q=[],kinds=['fr','tn','build','say'];old.forEach((id,i)=>q.push([kinds[i%4],id]));
+  for(let i=0;i<nw.length;i+=3){const g=nw.slice(i,i+3);g.forEach(x=>q.push(['learn',x]));mix(g).forEach(x=>q.push(['fr',x]));mix(g).forEach(x=>q.push(['build',x]))}
+  mix(nw).forEach((x,i)=>q.push([tts&&i%2?'ear':'say',x]));
+  if(!q.length)return say('Rien à travailler pour le moment.');
+  ses={q,i:0,sec:0,min,ok:0,ko:0,nw,st:null,told:false};ready1();draw();scrollTo(0,0)}
+const words=t=>t.replace(/[?!.,…«»]/g,' ').split(/\s+/).filter(Boolean);
+function ready1(){const s=ses,it=s.q[s.i];if(!it)return;let[k,id]=it,p=P[id];if(!p){s.i++;return ready1()}
+  if(k==='ear'&&!tts)k='fr';if(k==='build'&&(words(p.tn).length<3||words(p.tn).length>9))k='tn';
+  const st={k,id,done:null,pick:null};
+  if('fr tn ear'.includes(k)){const f=k==='tn'?'tn':'fr',o=[];for(const x of mix([...C(p.k).ids,...ch[0].ids,...ch[1].ids]))if(o.length<3&&P[x][f]!==p[f]&&!o.includes(P[x][f]))o.push(P[x][f]);st.o=mix([p[f],...o])}
+  if(k==='build'){const w=words(p.tn),low=w.map(x=>x.toLowerCase()),x=mix(C(p.k).ids.flatMap(y=>words(P[y].tn))).filter(y=>!low.includes(y.toLowerCase())).slice(0,2);st.o=mix([...w,...x]).map(y=>y.toLowerCase());st.a=[]}
+  s.st=st;if(k==='learn'||k==='ear')speak(p.ar,true)}
+function answer(ok){const s=ses,t=s.st;if(t.done!==null)return;t.done=ok;ok?s.ok++:s.ko++;grade(t.id,ok);if(!ok)s.q.splice(Math.min(s.q.length,s.i+4),0,[t.k,t.id]);save();if(t.k!=='say')speak(P[t.id].ar,true);else return next();draw();$('#nx')?.focus({preventScroll:true})}
+function next(){ses.i++;ready1();save();draw();scrollTo(0,0)}
+const clock=()=>{const s=ses.sec;return`${s/60|0}:${String(s%60).padStart(2,'0')} / ${ses.min} min`};
+function lessonV(){const s=ses,t=s.st,p=P[t?.id];
+  if(s.i>=s.q.length||!p){const n=s.nw.filter(known).length,m=Math.max(1,Math.round(s.sec/60)),{c}=current();
+    return`<div id="ses"><h1>Leçon terminée</h1><p>${m} min, ${n} nouvelle${n>1?'s':''} phrase${n>1?'s':''}, ${s.ok} bonne${s.ok>1?'s':''} réponse${s.ok>1?'s':''} sur ${s.ok+s.ko}.</p>${s.nw.length?`<div>${s.nw.filter(known).map(id=>`<div class="ph">${snd(P[id].ar)}<div><b>${esc(P[id].tn)}</b>${ar(P[id].ar)}</div><div>${esc(P[id].fr)}</div></div>`).join('')}</div>`:''}<div class="act"><button class="go" data-a="quit">Terminer</button><button data-a="more">Continuer 5 min</button></div><p class="mut">Les phrases reviennent demain, puis de plus en plus rarement si tu les retiens.</p></div>`}
+  const q={learn:'Nouvelle phrase',fr:'Que veut dire cette phrase ?',tn:'Comment dit-on en tunisien ?',build:'Reconstitue la phrase en tunisien',ear:'Écoute. Qu’as-tu entendu ?',say:'Dis-le à voix haute en tunisien'}[t.k];
+  const tn=`<div class="card"><span class="tn">${esc(p.tn)}</span>${ar(p.ar)}${snd(p.ar)}</div>`,fr=`<div class="card"><span class="tn">${esc(p.fr)}</span></div>`;
+  const good=t.k==='tn'?p.tn:p.fr;let b='';
+  if(t.k==='learn')b=`${tn}<p style="font-size:20px;text-align:center">${esc(p.fr)}</p>${p.note?`<p class="note">${esc(p.note)}</p>`:''}<div class="act"><button id="nx" class="go" data-a="next">J'ai lu et répété</button>${known(p.id)?'':'<button data-a="know">Je la connais déjà</button>'}</div>`;
+  else if(t.k==='say')b=fr+(t.show?`${tn}<div class="act"><button data-a="ko">À revoir</button><button class="go" data-a="ok">Je l'ai dit juste</button></div>`:'<div class="act"><button class="go" data-a="show">Voir la réponse</button></div>');
+  else if(t.k==='build')b=`${fr}<div class="toks ans" aria-label="Ta phrase">${t.a.map((x,i)=>`<button data-a="off" data-v="${i}" ${t.done!==null?'disabled':''}>${esc(t.o[x])}</button>`).join('')}</div>${t.done===null?`<div class="toks">${t.o.map((x,i)=>`<button data-a="on" data-v="${i}" ${t.a.includes(i)?'disabled':''}>${esc(x)}</button>`).join('')}</div><div class="act"><button class="go" data-a="check" ${t.a.length?'':'disabled'}>Vérifier</button></div>`:''}`;
+  else b=`${t.k==='fr'?tn:t.k==='tn'?fr:`<div class="card">${snd(p.ar)}</div>`}<div class="opts">${t.o.map((x,i)=>`<button data-a="pick" data-v="${i}" ${t.done!==null?'disabled':''} class="${t.done===null?'':x===good?'good':i===t.pick?'bad':''}">${esc(x)}</button>`).join('')}</div>`;
+  if(t.done!==null)b+=`<div role="status"><p class="fb ${t.done?'good':'bad'}">${t.done?'Behi ! C’est juste.':'Pas encore. La bonne réponse :'}</p><p><b>${esc(p.tn)}</b> ${ar(p.ar)}<br>${esc(p.fr)}</p></div><div class="act"><button id="nx" class="go" data-a="next">Continuer</button></div>`;
+  return`<div id="ses"><div class="top"><button data-a="quit" aria-label="Quitter la leçon">Quitter</button><div class="bar"><i style="width:${s.i/s.q.length*100}%"></i></div><span id="clk">${clock()}</span></div><p id="told" class="note" ${s.sec<s.min*60?'hidden':''}>Tes ${s.min} minutes sont faites. Tu peux finir la leçon ou <button data-a="end">t'arrêter ici</button></p><h3>${q}</h3>${b}</div>`}
+setInterval(()=>{if(!ses||document.hidden||ses.i>=ses.q.length||Date.now()-act>9e4)return;ses.sec++;const d=dayN();S.days[d]=(S.days[d]||0)+1;const e=$('#clk');if(e)e.textContent=clock();if(ses.sec>=ses.min*60)$('#told')?.removeAttribute('hidden');if(ses.sec%30===0)save()},1000);
+let act=Date.now();for(const e of['pointerdown','keydown'])addEventListener(e,()=>act=Date.now(),true);
+// ---------- voix, base, Claude ----------
+let tts=null,sample=null,ready=false;
+const arV=()=>self.speechSynthesis?.getVoices().find(v=>/^ar/i.test(v.lang));
+function speak(t,auto){if(!tts)return;tts(t).catch(e=>{if(!auto&&!/stop|replac|abort|cancel/i.test(e?.code||''))say(e?.code==='rate_limited'?'Trop d’écoutes d’affilée, réessaie dans un instant.':'La voix n’est pas disponible pour le moment.')})}
+function voice(f){tts=f;document.body.classList.remove('na')}
+const RULES=k=>`Tu aides un francophone qui a quelques bases à pratiquer l'arabe TUNISIEN (derja de Tunis, jamais l'arabe standard ni un autre dialecte). Joue ce personnage : ${C(k).role}. Thème : ${C(k).t}. Phrases courtes et simples, une ou deux par tour, avec une question pour relancer. Ne suppose pas le genre de l'élève. Transcription latine tunisienne : 3=ع, 7=ح, 9=ق, kh, gh, ch, ou. Si le dernier message de l'élève contient une erreur ou du français, donne dans "fix" la bonne phrase tunisienne et une explication brève en français, sinon "". Réponds uniquement par un objet JSON {"tn":"transcription latine","ar":"même texte en lettres arabes","fr":"traduction française","fix":""}. Commence la conversation.`;
+const fail=e=>say(e?.code==='rate_limited'?'Limite atteinte, réessaie un peu plus tard.':e?.code==='not_granted'?'Autorise la page à utiliser Claude pour cette fonction.':'La réponse n’est pas arrivée. Réessaie.');
+async function turn(){const me=chat;me.busy=true;draw();
+  try{const r=await sample.json([{role:'user',content:RULES(me.k)},...me.m.map(m=>m.me?{role:'user',content:m.me}:{role:'assistant',content:JSON.stringify(m)})],{cache:false});
+    if(!r?.tn)throw 0;me.m.push({tn:String(r.tn),ar:String(r.ar||''),fr:String(r.fr||''),fix:String(r.fix||'')})}
+  catch(e){if(me.m.at(-1)?.me)draft=draft||me.m.pop().me;fail(e)}
+  me.busy=false;if(me===chat&&view==='discuter'&&!ses){draw();$('#txt')?.focus()}}
+async function make(v){mk={busy:true,v};draw();
+  try{let r=await sample.json(`Prépare une leçon d'arabe TUNISIEN (derja de Tunis, pas d'arabe standard) pour un francophone qui a quelques bases. Situation demandée par l'élève : ${JSON.stringify(v)}. Donne exactement 6 phrases utiles, naturelles et courtes (3 à 8 mots). Transcription latine tunisienne : 3=ع, 7=ح, 9=ق, kh, gh, ch, ou. Réponds uniquement en JSON : {"title":"titre français de 2 à 5 mots","p":[["transcription latine","lettres arabes","traduction française","remarque courte ou chaîne vide"]]}`,{cache:false});
+    const p=(r?.p||[]).filter(x=>Array.isArray(x)&&x[0]&&x[1]&&x[2]).slice(0,6).map(x=>[0,1,2,3].map(i=>String(x[i]||'')));if(p.length<6)throw 0;
+    S.custom.push({id:'x'+Date.now().toString(36),title:String(r.title||v).slice(0,60),p});build();save();mk={busy:false};if(!ses){openC='moi';location.hash==='#chapitres'?draw():location.hash='chapitres'}}
+  catch(e){mk={busy:false,v};fail(e);if(!ses)draw()}}
+// ---------- affichage et événements ----------
+function draw(){$('header').hidden=!!ses;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  app.innerHTML=ses?lessonV():view==='chapitres'?(openC?chapter(C(openC)):`<section class="w"><h1>Les chapitres</h1>${doors()}</section>${maker()}`):view==='discuter'?talk():view==='prononcer'?sounds():tonight()}
+function soft(){if(!ses&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))draw()}
+function route(){const h=location.hash.slice(1);view=['chapitres','discuter','prononcer'].includes(h)?h:'ce-soir';if(!ses){draw();scrollTo(0,0)}}
+const setS=o=>{Object.assign(S.set,o,{at:Date.now()});save()};
+const A={snd:v=>speak(v),min:v=>{setS({min:+v});draw()},start:()=>start(),
+  open:v=>{openC=v||null;if(v)setS({chap:v});if(view!=='chapitres')location.hash='chapitres';else{draw();scrollTo(0,0)}},
+  les:v=>{const[k,i]=v.split(':');setS({chap:k});start(lesson(C(k),+i))},hide:()=>{hide=!hide;draw()},
+  del:v=>{const x=S.custom.find(y=>y.id===v);x.del=true;build();if(!ch.some(c=>c.k==='moi'))openC=null;save();draw();say('Leçon supprimée.')},
+  next,quit:()=>{ses=null;save();draw();scrollTo(0,0)},end:()=>{ses.i=ses.q.length;save();draw()},more:()=>start(null,5),
+  know:()=>{const id=ses.st.id;S.cards[id]=[3,dayN()+7,Date.now()];ses.q=ses.q.filter((x,i)=>i<=ses.i||x[1]!==id);next()},
+  show:()=>{ses.st.show=true;speak(P[ses.st.id].ar,true);draw()},ok:()=>answer(true),ko:()=>answer(false),
+  pick:v=>{const t=ses.st;t.pick=+v;answer(t.o[v]===P[t.id][t.k==='tn'?'tn':'fr'])},
+  on:v=>{ses.st.a.push(+v);draw()},off:v=>{ses.st.a.splice(v,1);draw()},
+  check:()=>{const t=ses.st;answer(t.a.map(i=>t.o[i]).join(' ')===words(P[t.id].tn).join(' ').toLowerCase())},
+  copy:async()=>{const c=JSON.stringify(S),e=$('#code');try{await navigator.clipboard.writeText(c);say('Code copié. Colle-le dans l’autre version.')}catch{e.value=c;e.select();say('Copie le texte sélectionné dans la case.')}},
+  paste:()=>{try{const d=clean(JSON.parse($('#code').value.trim()));S=merge(S,d);build();save();draw();say('Progression ajoutée.')}catch{say('Ce code n’est pas complet. Copie-le de nouveau en entier.')}},
+  role:v=>{chat={k:v,m:[],busy:false};draft='';draw()},talk:turn};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+app.addEventListener('input',e=>{if(e.target.id==='txt')draft=e.target.value;if(e.target.id==='theme')mk.v=e.target.value});
+app.addEventListener('change',e=>{if(e.target.id==='mins'){setS({min:Math.min(120,Math.max(3,Math.round(+e.target.value)||10))});draw()}});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ch'){const v=draft.trim();if(!v||chat.busy)return;draft='';chat.m.push({me:v});turn()}else{const v=$('#theme').value.trim();if(v&&!mk.busy)make(v)}});
+addEventListener('hashchange',route);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ses,chat:{...chat,busy:false},draft,openC,v:mk.v}));
+const boot=d=>{d=d||{};if(d.ses)ses=d.ses;if(d.chat)chat=d.chat;draft=d.draft||'';openC=d.openC||null;mk.v=d.v||'';route();if(ses)draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+const use=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
+use('tts').then(t=>{if(t)voice(x=>t.speak(x,{language:'ar',rate:.85}));else if(self.speechSynthesis){const f=()=>{if(arV()&&!tts)voice(async x=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.voice=arV();u.lang=u.voice.lang;u.rate=.8;speechSynthesis.speak(u)})};f();speechSynthesis.addEventListener?.('voiceschanged',f)}});
+use('sample').then(s=>{sample=s;ready=true;soft()});
+(async()=>{const[db,u]=await Promise.all([use('db'),use('user')]);const id=await u?.id?.();if(!db||!id)return;
+  const r=db.doc('data/users/'+id+'/progression');
+  const off=r.onSnapshot(s=>{if(s.exists){const a=JSON.stringify(S.set);S=merge(S,JSON.parse(JSON.stringify(s.data())));build();if(!ref||a!==JSON.stringify(S.set))soft()}
+    if(!s.metadata?.fromCache&&!ref){ref=r;if(Object.keys(S.cards).length||S.set.at)save()}},()=>{})})().catch(()=>{});
+}
+</script></body></html>
